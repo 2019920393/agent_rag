@@ -1,0 +1,12 @@
+# Embedding 向量嵌入模型配置
+# 使用 HuggingFace 本地嵌入模型（免费）
+
+# 模型提供商
+provider: "huggingface"
+
+# 模型参数（使用 sentence-transformers）
+model: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+
+# 本地模型配置
+device: "cpu"                        # 使用 CPU，如有 GPU 可改为 "cuda"
+normalize_embeddings: true           # 归一化向量

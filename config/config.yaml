@@ -1,0 +1,30 @@
+# Agent 项目主配置文件
+# 此文件包含全局设置，各模块详细配置请查看对应的配置文件
+
+# 项目信息
+project:
+  name: "AI Agent"
+  version: "0.1.0"
+  description: "基于 LangChain 的 AI Agent 项目"
+
+# 配置文件引用（相对于 config 目录）
+includes:
+  - llm.yaml           # LLM 配置
+  - embedding.yaml     # Embedding 配置
+  - rag.yaml           # RAG 配置
+  - logging.yaml       # 日志配置
+
+# Agent 配置
+agent:
+  type: "react"                      # Agent 类型：react, plan_and_execute
+  max_iterations: 10                 # 最大迭代次数
+  early_stopping_method: "generate"  # 提前停止方法
+
+# 环境变量映射
+# 以下配置项将优先使用环境变量的值
+env_mapping:
+  LLM_API_KEY: "llm.api_key"
+  LLM_API_BASE: "llm.api_base"
+  LLM_MODEL: "llm.model"
+  EMBEDDING_API_KEY: "embedding.api_key"
+  EMBEDDING_API_BASE: "embedding.api_base"

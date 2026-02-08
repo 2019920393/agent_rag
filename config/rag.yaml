@@ -1,0 +1,29 @@
+# RAG 检索增强生成配置
+
+# 文档处理
+document:
+  chunk_size: 500                    # 文档分块大小（字符数）
+  chunk_overlap: 50                  # 分块重叠大小
+  separators:                        # 分块分隔符（按优先级）
+    - "\n\n"
+    - "\n"
+    - " "
+    - ""
+
+# 检索配置
+retrieval:
+  top_k: 4                           # 检索返回的文档数量
+  score_threshold: 0.5               # 相似度阈值（0-1）
+  search_type: "similarity"          # 搜索类型：similarity, mmr
+
+# 向量数据库配置
+vector_store:
+  type: "chroma"                     # 向量数据库类型：chroma, faiss, milvus
+  persist_directory: "data/chroma_db" # 持久化目录
+  collection_name: "default"         # 集合名称
+
+# 链配置
+chain:
+  chain_type: "stuff"                # 链类型：stuff, map_reduce, refine
+  return_source_documents: true      # 是否返回源文档
+  verbose: false                     # 是否显示详细日志

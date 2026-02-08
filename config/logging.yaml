@@ -1,0 +1,23 @@
+# 日志配置
+
+# 基本设置
+level: "INFO"                        # 日志级别：DEBUG, INFO, WARNING, ERROR, CRITICAL
+format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+date_format: "%Y-%m-%d %H:%M:%S"
+
+# 输出设置
+log_to_file: true                    # 是否输出到文件
+log_to_console: true                 # 是否输出到控制台
+log_dir: "logs"                      # 日志目录
+
+# 文件轮转设置
+rotation:
+  enabled: false                     # 是否启用日志轮转
+  max_bytes: 10485760                # 单个日志文件最大大小（10MB）
+  backup_count: 5                    # 保留的备份文件数量
+
+# 模块级别日志配置（可选）
+# 覆盖特定模块的日志级别
+modules:
+  # rag: "DEBUG"
+  # agent: "INFO"
